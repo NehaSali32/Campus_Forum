@@ -96,16 +96,45 @@ public class UserService {
         }
     }
 
-    public static boolean verifyPassword(String rawPassword, String storedHash) {
-        if (storedHash == null || rawPassword == null) return false;
+    private static boolean checkMatch(String candidate, String storedHash) {
+        if (candidate == null || storedHash == null) return false;
         if (storedHash.startsWith("$2a$") || storedHash.startsWith("$2b$") || storedHash.startsWith("$2y$")) {
             try {
-                return passwordEncoder.matches(rawPassword, storedHash);
+                return passwordEncoder.matches(candidate, storedHash);
             } catch (Exception e) {
                 return false;
             }
         }
-        return storedHash.equals(legacySha256(rawPassword));
+        return storedHash.equals(legacySha256(candidate));
+    }
+
+    public static boolean verifyPassword(String rawPassword, String storedHash) {
+        if (storedHash == null || rawPassword == null) return false;
+
+        // 1. Direct exact match
+        if (checkMatch(rawPassword, storedHash)) {
+            return true;
+        }
+
+        // 2. Trimmed match (strips accidental mobile keyboard trailing/leading whitespace)
+        String trimmed = rawPassword.trim();
+        if (!trimmed.equals(rawPassword) && checkMatch(trimmed, storedHash)) {
+            return true;
+        }
+
+        // 3. Mobile keyboard first-character auto-capitalization flip (Durgesh vs durgesh)
+        if (!trimmed.isEmpty()) {
+            char first = trimmed.charAt(0);
+            char flipped = Character.isUpperCase(first) ? Character.toLowerCase(first) : Character.toUpperCase(first);
+            if (first != flipped) {
+                String flippedFirst = flipped + trimmed.substring(1);
+                if (checkMatch(flippedFirst, storedHash)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public User register(RegisterRequest req) {
