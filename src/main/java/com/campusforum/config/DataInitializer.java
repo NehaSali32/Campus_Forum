@@ -125,23 +125,23 @@ public class DataInitializer implements CommandLineRunner {
         List<TeamMember> currentTeam = teamMemberRepository.findAll();
         if (currentTeam.isEmpty()) {
             teamMemberRepository.saveAll(List.of(
-                    new TeamMember("Nandini Dipaksing Suryawanshi", "Full-Stack Developer & Team Lead", "Roll No: IT036 | PRN: 251109047. Specializes in Spring Boot backend architecture, REST API design, and security engineering.", "/images/Nandini.jpeg", "nandini@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
-                    new TeamMember("Vaibhavi Dhananjay Patil", "Backend & Database Developer", "Roll No: IT051 | PRN: 251109067. Leads database schema design, JPA repository queries, and MySQL transaction optimization.", "/images/Vaibhavi%20Patil.jpeg", "vaibhavi@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
-                    new TeamMember("Dimpal Pandurang Patil", "UI/UX & Frontend Developer", "Roll No: IT073 | PRN: 251109090. Designs modern accessible responsive layouts, CSS custom property theming, and Bootstrap 5 components.", "/images/Dimpal%20Patil.jpeg", "dimpal@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
+                    new TeamMember("Durgesh Jangle", "Full-Stack Developer & Team Lead", "Roll No: IT036 | PRN: 251109047. Specializes in Spring Boot backend architecture, REST API design, and security engineering.", "/images/black-member.svg", "nandini@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
+                    new TeamMember("Bhagyesh Borase", "Backend & Database Developer", "Roll No: IT051 | PRN: 251109067. Leads database schema design, JPA repository queries, and MySQL transaction optimization.", "/images/black-member.svg", "vaibhavi@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
+                    new TeamMember("Mrunal Patil", "UI/UX & Frontend Developer", "Roll No: IT073 | PRN: 251109090. Designs modern accessible responsive layouts, CSS custom property theming, and Bootstrap 5 components.", "/images/black-member.svg", "dimpal@rcpit.ac.in", "https://linkedin.com", "https://github.com"),
                     new TeamMember("Neha Jagdish Sali", "System Testing & Integration Specialist", "Roll No: IT040 | PRN: 251109053. Responsible for API integration testing, client-side validation, cross-browser compatibility, and quality assurance.", "/images/Neha.jpeg", "neha@rcpit.ac.in", "https://linkedin.com", "https://github.com")
             ));
         } else {
             for (TeamMember m : currentTeam) {
                 if (m.getEmail() != null) {
                     if (m.getEmail().contains("nandini")) {
-                        m.setImage("/images/Nandini.jpeg");
-                        m.setName("Nandini Dipaksing Suryawanshi");
+                        m.setImage("/images/black-member.svg");
+                        m.setName("Durgesh Jangle");
                     } else if (m.getEmail().contains("vaibhavi")) {
-                        m.setImage("/images/Vaibhavi%20Patil.jpeg");
-                        m.setName("Vaibhavi Dhananjay Patil");
+                        m.setImage("/images/black-member.svg");
+                        m.setName("Bhagyesh Borase");
                     } else if (m.getEmail().contains("dimple") || m.getEmail().contains("dimpal")) {
-                        m.setImage("/images/Dimpal%20Patil.jpeg");
-                        m.setName("Dimpal Pandurang Patil");
+                        m.setImage("/images/black-member.svg");
+                        m.setName("Mrunal Patil");
                     } else if (m.getEmail().contains("neha")) {
                         m.setImage("/images/Neha.jpeg");
                         m.setName("Neha Jagdish Sali");
